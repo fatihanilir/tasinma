@@ -6,14 +6,14 @@ Yeni bilgisayarda: `git checkout cursor/ev-alim-hesaplayici` → Cursor’a
 
 **Şifre / anahtar dosyası yok.** İmza anahtarı GitHub’da değildir.
 
-## Son durum (26 Kas 2026, Windows’a geçiş)
+## Son durum (29 Kas 2026)
 
 Dal `cursor/ev-alim-hesaplayici`, sürüm `pubspec.yaml` `1.0.0+2`. Klavye düzeltmesi bu sürümde: mobilde sayfa klavyeye göre küçülür, altta “Klavyeyi kapat” çıkar. Kod commit’lendi (`69a967c`).
 
 - **Play kapalı test:** 1.0.0 (2) aynı kapalı test kanalında yayınlandı (25 Kas akşam). “Sürümü yükselt” denmedi; o, üretime taşır. 14 günlük sayaç bu yüzden sıfırlanmaz. Fiverr’daki kişiye güncellemeyi Play’den alması, gruptan çıkmaması söylendi. Üretime hâlâ başvurulmayacak; 12 testçi 14 gün dolmadan kilitli.
 - **AAB bu Mac’te derlendi** (JDK ve Android SDK yoktu, kuruldu). İmzalı dosya: `~/Downloads/cebindeneve-1.0.0-2.aab`. Sertifika upload anahtarı (SHA-256 `A7:95:B6…`). Windows’ta yeniden derlemeye gerek yok; Play’e yüklendi. Flutter 3.50.1 Gradle 9.3.1 istiyor, projede 9.1.0 var. Bu Mac’te `flutter build appbundle --release --android-skip-build-dependency-validation` ile geçildi. Wrapper yükseltimedi.
 - **Anahtarlar:** Windows kopyası `C:\Users\Fatih-ANILIR\cebindeneve-keys\` (storeFile Windows yolu). Mac kopyası `/Users/melisa/cebindeneve-keys/` (storeFile Mac yolu). İkisini birbirinin üstüne kopyalama. Şifreler dosyada; buraya yazılmadı.
-- **App Store incelemesi** hâlâ **1.0.0 (1)**, manuel yayın. Build 2 mağaza sürümünün yerine konmadı. Onaylanırsa ilk kullanıcılar klavye hatasını görür. İstenirse incelemeden çekilip 1.0.0 (2) yeniden gönderilir; sıra başa döner.
+- **App Store:** 1.0.0 (1) reddedildi (27 Kas ekranı). Kural **2.1.0 Performance: App Completeness**, başlık **Guideline 2.1 - Information Needed**. Kod hatası değil; video ve yazılı cevap istiyor. Yayın hâlâ manuel ve herkese açık sayfa yok. Ayrıntı aşağıda, “App Store reddi”. **Update Review**’a basıldığı bu sohbette doğrulanmadı.
 - **TestFlight 1.0.0 (2)** yüklendi (25 Kas ~19:45). Organizer: “Upload completed with warnings”. Ret değil: iOS 26.5 SDK notu (Nisan 2027) ve FirebaseAnalytics / FirebaseFirestoreInternal dSYM eksikleri. 18:30 arşivi yanlışlıkla build 1’di (`Generated.xcconfig` eskiydi); yüklenen 19:13 arşivi build 2.
 - **Dış grup “my friend”:** 1.0.0 (2) **Waiting for Review** (25 Kas 23:02). Beta incelemesi bitmeden davet maili, kod ve public link çalışmaz. Individual Testers de dış testtir, beklemeyi kısaltmaz.
 - **İç test, 3 arkadaş:** Users and Access → People, rol **Marketing**, yalnızca Cebinden Eve, **Create Apps işaretli değil**. Davet mailleri gitti. Kabul edip Active olunca: TestFlight → Fatih → Testers **+** → listeden seç. Builds’te 1.0.0 (2) yoksa oraya da ekle. Ondan sonra TestFlight maili gider. İlk mail yalnızca App Store Connect davetidir; siteyi kurcalamadan kabul edip kapatsınlar.
@@ -210,8 +210,11 @@ Kaynak `firebase_app_check`; mobilde etkinleştirilmiyor. Ret değil, testi durd
 - **İncelemeye gönderildi (25 Kas 17:17):** Draft Submission → Submit for Review. Sonuç: **1 Item Submitted**, iOS App 1.0 / 1.0.0 (1). Apple en fazla 48 saat diyor; bitince e-posta gelir. Onaydan sonra elle yayınlanacak. Çin ana karası uyum formları doldurulmadı (uygulama orada satılmıyor). Xcode’da yeniden yükleme yok.
 - **TestFlight iç grup (25 Kas 17:35):** Grup adı Fatih. `fatihanilir@icloud.com` (Fatih ANILIR) eklendi, durum Invited. Build 1 grupta. Beta incelemesi yok; telefonda TestFlight uygulaması aynı Apple ID ile açılınca kurulur.
 - **Klavye düzeltmesi 1.0.0 (2) (25 Kas):** Mobilde Scaffold klavyeye göre küçülüyor (web’de küçülmüyor). İlan linki ve Başlık klavyenin üstüne kayıyor. “Klavyeyi kapat” çubuğu, kaydırınca kapanma; klavye açıkken Yeni ev/Kaydet ve sabit reklam gizli. Test: `test/keyboard_test.dart`.
-- **iOS build 2 TestFlight’ta (25 Kas ~19:45).** Mağaza incelemesindeki 1.0.0 (1) duruyor. Ayrıntı yukarıda, “Son durum”.
+- **iOS build 2 TestFlight’ta (25 Kas ~19:45).**
 - **Android 1.0.0 (2) kapalı testte yayınlandı.** AAB bu Mac’te derlendi; Windows anahtarı yerinde. Ayrıntı yukarıda.
+- **App Store reddi (ekran 27 Kas 2026):** Apps listesinde **iOS 1.0 Rejected**. Gönderim 25 Kas 17:18, Submission ID `cac1b274-2fac-4878-a485-818d4670b86d`. Apple mesajı 25 Kas 23:33, **Unresolved Issues**. **Resubmit to App Review** video hazır olmadan basılmayacak. Ayrı destek talebi yok.
+- Apple’ın istediği: fiziksel iPhone kaydı, kayıt uygulama açılışıyla başlar; hesap açma, giriş ve hesap silme görünsün. Notes alanına amaç, kurulum, dış servisler, bölge farkı olmadığı ve bunun banka/kredi aracısı olmadığı yazılacak. Video **Reply to App Review** ekidir. Notes metni sohbette duruyor (hesaplayıcı, Firebase Auth, Firestore, AdMob; Çin ana karası yok).
+- 27 Kas akşamı **Reply to App Review** açıktı, metin yapıştırılmıştı (yaklaşık 2585 karakter), dosya **Processing…** idi. **Reply** o anda griydi. Build seçimi bu pencerede değil: sürüm **1.0** → **Build** → **1.0.0 (1)** kaldır → **+** → **1.0.0 (2)** → **Done** → **Save**. Listede yoksa TestFlight’ta **Missing Compliance** → dışa aktarma sorusuna **No**. **Save** sonrası, build satırı **1.0.0 (2)** ise ve video gönderildiyse **Update Review**. Bu basış sohbette doğrulanmadı. Doğrulanmadan “yeniden incelemede” yazma.
 
 ## Ürün kararları (kısa)
 
@@ -235,4 +238,4 @@ Kaynak `firebase_app_check`; mobilde etkinleştirilmiyor. Ret değil, testi durd
 
 ---
 
-*Son güncelleme: 2026-11-26 — Play kapalı test 1.0.0 (2) yayında. TestFlight 1.0.0 (2) yüklü; dış grup incelemede, 3 arkadaş iç teste davetli. App Store incelemesi hâlâ 1.0.0 (1), manuel yayın. Devam Windows’ta.*
+*Son güncelleme: 2026-11-29 — App Store 1.0.0 (1) reddedildi (2.1 bilgi istiyor). Video + Notes + build 1.0.0 (2) + Update Review anlatıldı; basış doğrulanmadı. Play kapalı test 1.0.0 (2) yayında. Herkese açık mağaza yok.*
