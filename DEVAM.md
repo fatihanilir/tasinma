@@ -6,14 +6,33 @@ Yeni bilgisayarda: `git checkout cursor/ev-alim-hesaplayici` → Cursor’a
 
 **Şifre / anahtar dosyası yok.** İmza anahtarı GitHub’da değildir.
 
-## Son durum (3 Ara 2026)
+## Son durum (3 Ara 2026, öğleden sonra)
 
-Yeni Windows bilgisayar (`C:\Users\RAGNAR\Desktop\tasinma-cursor-ev-alim-hesaplayici`). Git, GitHub CLI (`fatihanilir`) ve Flutter 3.50.1 (`C:\Users\RAGNAR\dev\flutter`) kuruldu. Bu makinede JDK, Android SDK ve imza anahtarı **yok**; AAB ve iOS arşivi Mac’te derlenecek.
+Sürüm repoda **`1.0.0+3`**. Mac’te `pubspec.yaml` sürümünü değiştirme. `git pull` sonrası numara zaten 3.
 
-- **App Store 2. ret (2 Ara, iPad Air 11" M3, sürüm 1.0 (2)):** Guideline **5.1.2(i)**. Gizlilik etiketinde takip var (reklam verisi, kaba konum, cihaz kimliği) ama uygulama ATT izni sormuyordu. Önceki 2.1 video konusu kapandı. Etiket değiştirilmeyecek; kod düzeltildi.
-- **1.0.0 (3) kodu (bu makinede yazıldı):** iOS’ta reklam SDK’sı başlamadan önce ATT penceresi (`ads_service_mobile.dart`, `NSUserTrackingUsageDescription`). Gizlilik / koşullar / rehber / SSS uygulama içi tarayıcıda. Hesap silme yeni **Hesap ayarları** ekranında (profil → Hesap ayarları → Hesabımı sil). Çıkışta onay. Paylaş (mobil), Play’de değerlendir (yalnızca Android), alt satırda sürüm numarası. Paketler: `app_tracking_transparency`, `package_info_plus`, `share_plus`.
-- **Fiverr ara raporu (Touseef Ijaz):** tek bulgu, sayfaların Chrome’da açılması (Low). Öneriler: ayarlar/profil, çıkış onayı. Hepsi 1.0.0 (3)’te. Profil düzenleme eklenmedi (ad alanı yok). Rapordaki “Apply for Production” cevapları 14 gün sonra kullanılacak.
-- **Mac’te yapılacak:** `git pull` → `flutter pub get` → Xcode’da 1.0.0 (3) arşivle, TestFlight’a yükle → App Store Connect’te sürüm 1.0 build’ini 1.0.0 (3) yap, Review Notes’a ATT yerini yaz, Update Review / Resubmit. Android: `flutter build appbundle --release --android-skip-build-dependency-validation` → aynı kapalı test kanalına yükle (**Sürümü yükselt yok**).
+Yeni Windows (`C:\Users\RAGNAR\Desktop\tasinma-cursor-ev-alim-hesaplayici`). Git ve GitHub CLI (`fatihanilir`) hazır. Flutter 3.50.1: `C:\Users\RAGNAR\dev\flutter` (PATH’te değil). JDK 17: `C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot`. Android SDK: `C:\Users\RAGNAR\Android\Sdk`.
+
+- **Anahtarlar (bu PC):** `C:\Users\RAGNAR\cebindeneve-keys\` (`upload-keystore.jks`, `key.properties`). `storeFile` bu yola çevrildi. Mac kopyası duruyor: `/Users/melisa/cebindeneve-keys/` (storeFile Mac yolu). İkisini birbirinin üstüne kopyalama. Şifreler dosyada.
+- **AAB 1.0.0 (3)** bu Windows’ta imzalandı. Upload SHA-1 `3D:14:DB:C9:…` doğrulandı. Dosya: `C:\Users\RAGNAR\Downloads\cebindeneve-1.0.0-3.aab` ve `C:\Users\RAGNAR\cebindeneve-keys\cebindeneve-1.0.0-3.aab`. Eski paket `cebindeneve-1.0.0-2.aab`; onu Play’e tekrar yükleme.
+- **Play:** Kapalı test **Alpha**, sürüm **3 (1.0.0)**. Yayın özetinde “Tam kullanıma sunma” yalnızca bu kapalı test içindir. **1 değişikliği incelemeye gönder** denildi (3 Ara ~13:40). Düğmeye basıldığı ekrandan sonra doğrulanmadı. **Sürümü yükselt** yok. Aynı kanala yüklemek 14 gün sayacını sıfırlamaz. Üretim kilitli.
+- **Kod 1.0.0 (3):** iOS’ta reklamdan önce ATT (`NSUserTrackingUsageDescription`). Gizlilik, koşullar, rehber, SSS uygulama içi tarayıcıda. Hesap silme: profil → **Hesap ayarları** → Hesabımı sil. Çıkışta onay. Paylaş, Play’de değerlendir (yalnızca Android), sürüm satırı. Ayrı profil düzenleme yok.
+- **App Store hâlâ 1.0 (2), ret 5.1.2(i).** Etikete dokunma. Mac işi aşağıda.
+- **Fiverr:** Touseef’e güncellemenin aynı kapalı teste geleceği söylenecek. Testçiler Play’den 3’ü kurup grupta kalacak.
+
+### Mac’te yapılacak (sürüm zaten 3, numarayı artırma)
+
+1. `git pull` → `flutter pub get`
+2. Xcode → `ios/Runner.xcworkspace` → Product → Clean Build Folder → Any iOS Device → Archive. Organizer’da **1.0.0 (3)** olduğunu kontrol et.
+3. Distribute App → App Store Connect → Upload.
+4. TestFlight’ta build 3 **Complete** olunca, **Missing Compliance** çıkarsa dışa aktarma sorusuna **No**.
+5. İstersen kendi iPhone: uygulamayı sil, TestFlight’tan 3’ü kur, ilk açılışta ATT penceresi çıksın.
+6. App Store Connect → sürüm **1.0** → Build → **1.0.0 (2)** kaldır → **+** → **1.0.0 (3)** → Done → Save.
+7. **App Privacy**’ye dokunma.
+8. Review Notes’a ekle: ATT ilk açılışta, reklam SDK’sından önce, iPhone ve iPad’de aynı. Hesap silme: profil → Hesap ayarları → Hesabımı sil.
+9. Ret mesajına Reply: “Build 1.0.0 (3) requests App Tracking Transparency before any ad. Details are in the Review Notes.”
+10. **Update Review** / **Resubmit**. Durum **Waiting for Review** olmalı.
+
+Android’i Mac’te yeniden derleme. Site (`firebase deploy`) bu sürüm için ayrıca yayınlanmadı.
 
 ## Önceki durum (29 Kas 2026)
 
@@ -247,4 +266,4 @@ Kaynak `firebase_app_check`; mobilde etkinleştirilmiyor. Ret değil, testi durd
 
 ---
 
-*Son güncelleme: 2026-11-29 — App Store 1.0.0 (1) reddedildi (2.1 bilgi istiyor). Video + Notes + build 1.0.0 (2) + Update Review anlatıldı; basış doğrulanmadı. Play kapalı test 1.0.0 (2) yayında. Herkese açık mağaza yok.*
+*Son güncelleme: 2026-12-03 — Kod ve Play paketi 1.0.0 (3). Kapalı test Alpha’ya gönderiliyor; üretim yok. Mac’te sürüm artırma: pull, iOS arşivi 1.0.0 (3), App Store’a yeniden gönder.*
