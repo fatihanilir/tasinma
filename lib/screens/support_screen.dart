@@ -180,7 +180,7 @@ class _SupportScreenState extends State<SupportScreen> {
                 leading: const Icon(Icons.help_outline_rounded,
                     color: AppColors.forest),
                 title: const Text('Sık sorulan sorular'),
-                onTap: () => AppLinks.open(AppLinks.support),
+                onTap: () => AppLinks.openInApp(AppLinks.support),
               ),
             ],
           ),

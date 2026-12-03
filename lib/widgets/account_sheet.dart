@@ -1,8 +1,12 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:provider/provider.dart';
+import 'package:share_plus/share_plus.dart';
 import '../providers/auth_provider.dart';
 import '../providers/homes_provider.dart';
+import '../screens/account_settings_screen.dart';
 import '../screens/admin_screen.dart';
 import '../screens/auth_screen.dart';
 import '../screens/support_screen.dart';
@@ -37,46 +41,50 @@ class _AccountSheet extends StatelessWidget {
   Future<void> _signOut(BuildContext context) async {
     final auth = context.read<AuthProvider>();
     final homes = context.read<HomesProvider>();
-    Navigator.of(context).pop();
+    final navigator = Navigator.of(context);
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Çıkış yapılsın mı?'),
+        content: const Text(
+          'Kaydettiğiniz evler hesabınızda kalır; tekrar giriş yaptığınızda görürsünüz.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: const Text('Vazgeç'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: const Text('Çıkış yap'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true) return;
+    navigator.pop();
     await auth.signOut();
     homes.setCloudMode(false);
   }
 
-  Future<void> _deleteAccount(BuildContext context) async {
-    final auth = context.read<AuthProvider>();
-    final homes = context.read<HomesProvider>();
-    final messenger = ScaffoldMessenger.of(context);
-    final navigator = Navigator.of(context);
-
-    final password = await showDialog<String>(
-      context: context,
-      builder: (_) => _DeleteDialog(askPassword: auth.usesPassword),
+  Future<void> _share(BuildContext context) async {
+    final box = context.findRenderObject() as RenderBox?;
+    await SharePlus.instance.share(
+      ShareParams(
+        text: AppLinks.shareText,
+        sharePositionOrigin:
+            box == null ? null : box.localToGlobal(Offset.zero) & box.size,
+      ),
     );
-    if (password == null) return;
-
-    final result = await auth.deleteAccount(
-      password: password.isEmpty ? null : password,
-    );
-    if (result == DeleteAccountResult.cancelled) return;
-    if (result == DeleteAccountResult.deleted) {
-      homes.setCloudMode(false);
-      navigator.pop();
-      messenger.showSnackBar(
-        const SnackBar(content: Text('Hesabınız ve tüm verileriniz silindi.')),
-      );
-      return;
-    }
-    messenger.showSnackBar(
-      SnackBar(content: Text(auth.errorMessage ?? 'Hesap silinemedi.')),
-    );
-    auth.clearError();
   }
 
   @override
   Widget build(BuildContext context) {
     final auth = context.watch<AuthProvider>();
+    final isMobile = !kIsWeb;
+    final isAndroid = isMobile && defaultTargetPlatform == TargetPlatform.android;
     return SafeArea(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(8, 0, 8, 12),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -101,6 +109,12 @@ class _AccountSheet extends StatelessWidget {
                 label: 'Giriş yap / Kayıt ol',
                 onTap: () => _push(context, const AuthScreen(), dialog: true),
               ),
+            if (auth.isAuthenticated)
+              _Item(
+                icon: Icons.manage_accounts_outlined,
+                label: 'Hesap ayarları',
+                onTap: () => _push(context, const AccountSettingsScreen()),
+              ),
             if (auth.isAdmin)
               _Item(
                 icon: Icons.dashboard_outlined,
@@ -110,7 +124,7 @@ class _AccountSheet extends StatelessWidget {
             _Item(
               icon: Icons.menu_book_outlined,
               label: 'Ev alım rehberleri',
-              onTap: () => AppLinks.open(AppLinks.guides),
+              onTap: () => AppLinks.openInApp(AppLinks.guides),
             ),
             _Item(
               icon: Icons.support_agent_rounded,
@@ -120,12 +134,12 @@ class _AccountSheet extends StatelessWidget {
             _Item(
               icon: Icons.privacy_tip_outlined,
               label: 'Gizlilik Politikası',
-              onTap: () => AppLinks.open(AppLinks.privacy),
+              onTap: () => AppLinks.openInApp(AppLinks.privacy),
             ),
             _Item(
               icon: Icons.description_outlined,
               label: 'Kullanım Koşulları',
-              onTap: () => AppLinks.open(AppLinks.terms),
+              onTap: () => AppLinks.openInApp(AppLinks.terms),
             ),
             FutureBuilder<bool>(
               future: AdsService.privacyOptionsRequired,
@@ -137,6 +151,20 @@ class _AccountSheet extends StatelessWidget {
                     )
                   : const SizedBox.shrink(),
             ),
+            if (isMobile)
+              Builder(
+                builder: (itemContext) => _Item(
+                  icon: Icons.share_outlined,
+                  label: 'Uygulamayı paylaş',
+                  onTap: () => _share(itemContext),
+                ),
+              ),
+            if (isAndroid)
+              _Item(
+                icon: Icons.star_outline_rounded,
+                label: 'Uygulamayı değerlendir',
+                onTap: () => AppLinks.open(AppLinks.playStore),
+              ),
             if (auth.isAuthenticated) ...[
               const Divider(indent: 16, endIndent: 16),
               _Item(
@@ -144,16 +172,33 @@ class _AccountSheet extends StatelessWidget {
                 label: 'Çıkış yap',
                 onTap: () => _signOut(context),
               ),
-              _Item(
-                icon: Icons.delete_forever_outlined,
-                label: 'Hesabımı sil',
-                color: AppColors.coral,
-                onTap: () => _deleteAccount(context),
-              ),
             ],
+            if (isMobile) const _VersionLabel(),
           ],
         ),
       ),
+    );
+  }
+}
+
+class _VersionLabel extends StatelessWidget {
+  const _VersionLabel();
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<PackageInfo>(
+      future: PackageInfo.fromPlatform(),
+      builder: (context, snap) {
+        final info = snap.data;
+        if (info == null) return const SizedBox(height: 8);
+        return Padding(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+          child: Text(
+            'Sürüm ${info.version} (${info.buildNumber})',
+            style: GoogleFonts.outfit(fontSize: 12, color: AppColors.muted),
+          ),
+        );
+      },
     );
   }
 }
@@ -162,92 +207,22 @@ class _Item extends StatelessWidget {
   final IconData icon;
   final String label;
   final VoidCallback onTap;
-  final Color color;
 
   const _Item({
     required this.icon,
     required this.label,
     required this.onTap,
-    this.color = AppColors.ink,
   });
 
   @override
   Widget build(BuildContext context) {
     return ListTile(
-      leading: Icon(icon, color: color),
+      leading: Icon(icon, color: AppColors.ink),
       title: Text(
         label,
-        style: GoogleFonts.outfit(fontSize: 15, color: color),
+        style: GoogleFonts.outfit(fontSize: 15, color: AppColors.ink),
       ),
       onTap: onTap,
-    );
-  }
-}
-
-/// Onaylanırsa şifreyi (e-posta hesabı) ya da boş string döndürür.
-class _DeleteDialog extends StatefulWidget {
-  final bool askPassword;
-
-  const _DeleteDialog({required this.askPassword});
-
-  @override
-  State<_DeleteDialog> createState() => _DeleteDialogState();
-}
-
-class _DeleteDialogState extends State<_DeleteDialog> {
-  final _controller = TextEditingController();
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return AlertDialog(
-      title: const Text('Hesabınız silinsin mi?'),
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Text(
-            'Hesabınız, e-posta adresiniz ve kaydettiğiniz tüm evler kalıcı olarak silinir. Bu işlem geri alınamaz.',
-          ),
-          if (widget.askPassword) ...[
-            const SizedBox(height: 16),
-            TextField(
-              controller: _controller,
-              obscureText: true,
-              autofocus: true,
-              decoration: const InputDecoration(
-                labelText: 'Onay için şifreniz',
-                border: OutlineInputBorder(),
-              ),
-            ),
-          ] else ...[
-            const SizedBox(height: 12),
-            const Text(
-              'Güvenlik için Google hesabınızla tekrar doğrulama istenecek.',
-              style: TextStyle(fontSize: 13),
-            ),
-          ],
-        ],
-      ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.pop(context),
-          child: const Text('Vazgeç'),
-        ),
-        TextButton(
-          style: TextButton.styleFrom(foregroundColor: AppColors.coral),
-          onPressed: () {
-            if (widget.askPassword && _controller.text.isEmpty) return;
-            Navigator.pop(context, _controller.text);
-          },
-          child: const Text('Kalıcı olarak sil'),
-        ),
-      ],
     );
   }
 }

@@ -297,14 +297,14 @@ class ConsentCheckbox extends StatelessWidget {
                     text: 'Gizlilik Politikası',
                     style: link,
                     recognizer: TapGestureRecognizer()
-                      ..onTap = () => AppLinks.open(AppLinks.privacy),
+                      ..onTap = () => AppLinks.openInApp(AppLinks.privacy),
                   ),
                   const TextSpan(text: ' ve '),
                   TextSpan(
                     text: 'Kullanım Koşulları',
                     style: link,
                     recognizer: TapGestureRecognizer()
-                      ..onTap = () => AppLinks.open(AppLinks.terms),
+                      ..onTap = () => AppLinks.openInApp(AppLinks.terms),
                   ),
                   const TextSpan(text: '\'nı okudum, onaylıyorum.'),
                 ],

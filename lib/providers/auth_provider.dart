@@ -45,6 +45,7 @@ class AuthProvider extends ChangeNotifier {
   bool get canUseApp => isAuthenticated || _guestContinued;
   bool get isAdmin => _user?.email?.toLowerCase() == AppLinks.adminEmail;
   bool get usesPassword => _authService.signInProvider == 'password';
+  String? get signInProvider => _authService.signInProvider;
 
   /// Giriş ekranındaki "okudum, onaylıyorum" kutusu.
   bool get consentChecked => _consentChecked;

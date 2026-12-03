@@ -46,6 +46,8 @@
 	</array>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSUserTrackingUsageDescription</key>
+	<string>Size daha ilgili reklamlar gösterebilmek için cihaz reklam kimliği kullanılır. İzin vermeseniz de uygulamanın tüm özellikleri çalışır.</string>
 	<key>SKAdNetworkItems</key>
 	<array>
 		<dict>

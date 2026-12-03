@@ -6,7 +6,16 @@ Yeni bilgisayarda: `git checkout cursor/ev-alim-hesaplayici` → Cursor’a
 
 **Şifre / anahtar dosyası yok.** İmza anahtarı GitHub’da değildir.
 
-## Son durum (29 Kas 2026)
+## Son durum (3 Ara 2026)
+
+Yeni Windows bilgisayar (`C:\Users\RAGNAR\Desktop\tasinma-cursor-ev-alim-hesaplayici`). Git, GitHub CLI (`fatihanilir`) ve Flutter 3.50.1 (`C:\Users\RAGNAR\dev\flutter`) kuruldu. Bu makinede JDK, Android SDK ve imza anahtarı **yok**; AAB ve iOS arşivi Mac’te derlenecek.
+
+- **App Store 2. ret (2 Ara, iPad Air 11" M3, sürüm 1.0 (2)):** Guideline **5.1.2(i)**. Gizlilik etiketinde takip var (reklam verisi, kaba konum, cihaz kimliği) ama uygulama ATT izni sormuyordu. Önceki 2.1 video konusu kapandı. Etiket değiştirilmeyecek; kod düzeltildi.
+- **1.0.0 (3) kodu (bu makinede yazıldı):** iOS’ta reklam SDK’sı başlamadan önce ATT penceresi (`ads_service_mobile.dart`, `NSUserTrackingUsageDescription`). Gizlilik / koşullar / rehber / SSS uygulama içi tarayıcıda. Hesap silme yeni **Hesap ayarları** ekranında (profil → Hesap ayarları → Hesabımı sil). Çıkışta onay. Paylaş (mobil), Play’de değerlendir (yalnızca Android), alt satırda sürüm numarası. Paketler: `app_tracking_transparency`, `package_info_plus`, `share_plus`.
+- **Fiverr ara raporu (Touseef Ijaz):** tek bulgu, sayfaların Chrome’da açılması (Low). Öneriler: ayarlar/profil, çıkış onayı. Hepsi 1.0.0 (3)’te. Profil düzenleme eklenmedi (ad alanı yok). Rapordaki “Apply for Production” cevapları 14 gün sonra kullanılacak.
+- **Mac’te yapılacak:** `git pull` → `flutter pub get` → Xcode’da 1.0.0 (3) arşivle, TestFlight’a yükle → App Store Connect’te sürüm 1.0 build’ini 1.0.0 (3) yap, Review Notes’a ATT yerini yaz, Update Review / Resubmit. Android: `flutter build appbundle --release --android-skip-build-dependency-validation` → aynı kapalı test kanalına yükle (**Sürümü yükselt yok**).
+
+## Önceki durum (29 Kas 2026)
 
 Dal `cursor/ev-alim-hesaplayici`, sürüm `pubspec.yaml` `1.0.0+2`. Klavye düzeltmesi bu sürümde: mobilde sayfa klavyeye göre küçülür, altta “Klavyeyi kapat” çıkar. Kod commit’lendi (`69a967c`).
 

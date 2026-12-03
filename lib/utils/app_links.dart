@@ -11,6 +11,10 @@ class AppLinks {
   static const String terms = '$site/kosullar';
   static const String support = '$site/destek';
   static const String accountDeletion = '$site/hesap-silme';
+  static const String playStore =
+      'https://play.google.com/store/apps/details?id=com.cebindeneve.app';
+  static const String shareText =
+      'Ev alırken gerçek maliyeti Cebinden Eve ile hesaplayın: $site';
   static const String analyticsConsole =
       'https://console.firebase.google.com/project/cebinden-eve/analytics';
   static const String authConsole =
@@ -26,6 +30,16 @@ class AppLinks {
 
   static Future<void> open(String url) async {
     await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+  }
+
+  /// Site sayfalarını uygulamadan çıkmadan açar (Android Custom Tabs,
+  /// iOS Safari görünümü). Açılamazsa dış tarayıcıya düşer.
+  static Future<void> openInApp(String url) async {
+    final uri = Uri.parse(url);
+    try {
+      if (await launchUrl(uri, mode: LaunchMode.inAppBrowserView)) return;
+    } catch (_) {}
+    await launchUrl(uri, mode: LaunchMode.externalApplication);
   }
 
   /// Web'de aynı sekmede siteye döner; mobil uygulamada bir şey yapmaz.

@@ -1,7 +1,9 @@
 import 'dart:async';
 import 'dart:io' show Platform;
 
+import 'package:app_tracking_transparency/app_tracking_transparency.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 /// AdMob reklam birimleri. Debug derlemede her zaman Google'ın test
@@ -30,7 +32,9 @@ class AdsService {
   static Future<bool> get ready => _ready.future;
 
   /// AB/İngiltere kullanıcılarından Google'ın zorunlu tuttuğu izin formu
-  /// alınır, ardından SDK başlatılır.
+  /// alınır; iOS'ta App Tracking Transparency izni sorulur, ardından SDK
+  /// başlatılır. Apple, izin sorulmadan reklam SDK'sının başlamasını kabul
+  /// etmez (Guideline 5.1.2).
   static Future<void> init() async {
     if (_ready.isCompleted) return;
     if (!Platform.isAndroid && !Platform.isIOS) {
@@ -42,6 +46,7 @@ class AdsService {
         const Duration(seconds: 10),
         onTimeout: () {},
       );
+      if (Platform.isIOS) await _requestTracking();
       final canRequest = await ConsentInformation.instance.canRequestAds();
       if (canRequest) await MobileAds.instance.initialize();
       _ready.complete(canRequest);
@@ -49,6 +54,40 @@ class AdsService {
       debugPrint('AdMob init error: $e');
       if (!_ready.isCompleted) _ready.complete(false);
     }
+  }
+
+  /// iOS izin penceresi yalnızca uygulama ön plandayken çıkar; açılış
+  /// sırasında sorulursa sistem pencereyi göstermeden notDetermined döner.
+  static Future<void> _requestTracking() async {
+    try {
+      if (await AppTrackingTransparency.trackingAuthorizationStatus !=
+          TrackingStatus.notDetermined) {
+        return;
+      }
+      for (var attempt = 0; attempt < 3; attempt++) {
+        await _whenActive();
+        await Future.delayed(const Duration(milliseconds: 600));
+        final status =
+            await AppTrackingTransparency.requestTrackingAuthorization();
+        if (status != TrackingStatus.notDetermined) return;
+      }
+    } catch (e) {
+      debugPrint('ATT request error: $e');
+    }
+  }
+
+  static Future<void> _whenActive() async {
+    final binding = WidgetsFlutterBinding.ensureInitialized();
+    await binding.endOfFrame;
+    if (binding.lifecycleState == AppLifecycleState.resumed) return;
+    final resumed = Completer<void>();
+    final listener = AppLifecycleListener(
+      onResume: () {
+        if (!resumed.isCompleted) resumed.complete();
+      },
+    );
+    await resumed.future;
+    listener.dispose();
   }
 
   static Future<void> _gatherConsent() {
