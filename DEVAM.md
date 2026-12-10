@@ -6,7 +6,15 @@ Yeni bilgisayarda: `git checkout cursor/ev-alim-hesaplayici` → Cursor’a
 
 **Şifre / anahtar dosyası yok.** İmza anahtarı GitHub’da değildir.
 
-## Son durum (3 Ara 2026, öğleden sonra)
+## Son durum (11 Ara 2026)
+
+- **App Store’da yayında (10 Ara):** https://apps.apple.com/tr/app/cebinden-eve/id6839087075 — sürüm 1.0 (build 1.0.0 (3)), 174 ülke, ücretsiz. ATT ile onaylandı.
+- **Play:** 12 testçi / 14 gün şartı tamam. **Üretime başvur** formu dolduruldu (Türkçe; testçi Fiverr, “Zor”, ilk yıl 0–10 bin). Google onayı bekleniyor. Onaydan sonra üretime 1.0.0 (3) sürümü konacak; herkese açık Play sayfası ancak o zaman açılır.
+- **AdMob (pub-6659689615274144):** ödeme profili tamam, W-8BEN **Onaylandı** (hizmet geliri %0, Türkiye, 31 Ara 2029’a kadar). Ödeme eşiği ₺200. iOS uygulaması App Store’a bağlandı ve app-ads.txt doğrulandı; AdMob uygulama incelemesi 2–3 gün. Hesap onayı bekleniyor.
+- **AdMob GDPR mesajı** yayında (iOS + Android, gizlilik `https://cebindeneve.com/gizlilik`, “İzin vermeyin” açık). IDFA açıklama mesajı **eklenmedi** (ATT kodda var).
+- **Eksik:** IBAN girilmedi; hesap onayından sonra Ödemeler → ödeme yöntemi ekle. Android’in AdMob mağaza bağlantısı, Play üretim sayfası açılınca yapılacak.
+
+## Önceki durum (3 Ara 2026, öğleden sonra)
 
 Sürüm repoda **`1.0.0+3`**. Mac’te `pubspec.yaml` sürümünü değiştirme. `git pull` sonrası numara zaten 3.
 
@@ -266,4 +274,4 @@ Kaynak `firebase_app_check`; mobilde etkinleştirilmiyor. Ret değil, testi durd
 
 ---
 
-*Son güncelleme: 2026-12-03 — Kod ve Play paketi 1.0.0 (3). Kapalı test Alpha’ya gönderiliyor; üretim yok. Mac’te sürüm artırma: pull, iOS arşivi 1.0.0 (3), App Store’a yeniden gönder.*
+*Son güncelleme: 2026-12-11 — iOS App Store’da yayında. Play üretim başvurusu bekliyor. AdMob ödeme/vergi tamam, GDPR mesajı yayında; IBAN ve Android bağlantısı bekliyor.*
