@@ -13,6 +13,15 @@ Yeni bilgisayarda: `git checkout cursor/ev-alim-hesaplayici` → Cursor’a
 - **AdMob (pub-6659689615274144):** ödeme profili tamam, W-8BEN **Onaylandı** (hizmet geliri %0, Türkiye, 31 Ara 2029’a kadar). Ödeme eşiği ₺200. iOS uygulaması App Store’a bağlandı ve app-ads.txt doğrulandı; AdMob uygulama incelemesi 2–3 gün. Hesap onayı bekleniyor.
 - **AdMob GDPR mesajı** yayında (iOS + Android, gizlilik `https://cebindeneve.com/gizlilik`, “İzin vermeyin” açık). IDFA açıklama mesajı **eklenmedi** (ATT kodda var).
 - **Eksik:** IBAN girilmedi; hesap onayından sonra Ödemeler → ödeme yöntemi ekle. Android’in AdMob mağaza bağlantısı, Play üretim sayfası açılınca yapılacak.
+- **AdMob hesabı onaylandı (11 Ara).** iOS uygulaması “Hazır”. Test cihazı: iPhone (IDFA, sallayınca Reklam İnceleyici). Kimlik doğrulama bekliyor.
+- **Reklam teşhisi (11 Ara):** Android logcat’te izin (gdprApplies 0) ve SDK başlatma tamam; reklam isteği gidiyor, cevap `Ad failed to load : 3` (doldurma yok). Kod sağlam; yeni hesap/uygulama için Google henüz reklam vermiyor.
+- **Vergi:** GVK 20/B istisna belgesi dilekçesi Başakşehir VD’ye verildi (11 Ara, “Uygulama Geliştiriciliği”). Belge gelince 20/B banka hesabı açılacak, sonra Banka Bilgileri Bildirim Dilekçesi. 4-A’lı olduğu için Bağ-Kur primi beklenmiyor; e-Devlet SGK dökümünü kontrol et.
+
+### Sıradaki sürüm 1.0.1 (4) — repoda hazır
+
+- Hesap ekranında reklam artık ev fiyatı girilmeden de gösteriliyor (`calculator_screen.dart`, `hasValidInput` şartı kaldırıldı).
+- **Mac:** `git pull` → `flutter pub get` → Xcode Archive → Organizer’da **1.0.1 (4)** → Upload. App Store Connect’te **+ Sürüm: 1.0.1** aç, build 4’ü seç, “Bu sürümdeki yenilikler”: “Hata düzeltmeleri ve iyileştirmeler.” → İncelemeye gönder. Sürüm numarasını değiştirme.
+- **Android:** Play üretim onayı gelince 1.0.1 (4) AAB’si yüklenecek (Windows’ta derlenir).
 
 ## Önceki durum (3 Ara 2026, öğleden sonra)
 

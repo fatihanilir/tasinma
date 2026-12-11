@@ -82,9 +82,8 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
     return Consumer<HomesProvider>(
       builder: (context, provider, _) {
         final home = provider.tempHome;
-        // AdSense: içeriksiz (boş form) ekranda reklam gösterilmez.
-        final sticky = auth.showStickyCalculatorAd && home.hasValidInput;
-        final fixed = auth.showFixedCalculatorAd && home.hasValidInput;
+        final sticky = auth.showStickyCalculatorAd;
+        final fixed = auth.showFixedCalculatorAd;
         final warningMessage = _getWarningMessage(home.price, home.loanAmount);
         // Klavye açıkken alt çubuk gizlenir; yazılan alana yer kalsın.
         final keyboardOpen = KeyboardDismissBar.isKeyboardOpen(context);
