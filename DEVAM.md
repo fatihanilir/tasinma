@@ -22,6 +22,13 @@ Yeni bilgisayarda: `git checkout cursor/ev-alim-hesaplayici` → Cursor’a
 - Hesap ekranında reklam artık ev fiyatı girilmeden de gösteriliyor (`calculator_screen.dart`, `hasValidInput` şartı kaldırıldı).
 - **Mac:** `git pull` → `flutter pub get` → Xcode Archive → Organizer’da **1.0.1 (4)** → Upload. App Store Connect’te **+ Sürüm: 1.0.1** aç, build 4’ü seç, “Bu sürümdeki yenilikler”: “Hata düzeltmeleri ve iyileştirmeler.” → İncelemeye gönder. Sürüm numarasını değiştirme.
 - **Android:** Play üretim onayı gelince 1.0.1 (4) AAB’si yüklenecek (Windows’ta derlenir).
+- **Mac (11 Ara 15:04):** 1.0.1 (4) arşivlendi ve yüklendi (Uploaded with warnings; uyarılar her zamanki SDK/dSYM). App Store Connect’te 1.0.1 sürümü açıldı; build seçimi ve incelemeye gönderme kullanıcıda.
+
+### HATIRLAT: App Store’da dil “İngilizce” görünüyor
+
+Mağaza sayfasındaki dil, App Store Connect’ten değil uygulama paketinden okunur. iOS projesi `en` ayarlıydı. Repoda düzeltildi (11 Ara): `ios/Runner/Info.plist` → `CFBundleDevelopmentRegion` = `tr` ve `CFBundleLocalizations` = `[tr]`; `project.pbxproj` → `developmentRegion = tr`, `knownRegions` içinde `tr`. 1.0.1 (4) bu ayar olmadan yüklendi.
+
+Kullanıcı arayüz değişiklikleri yapacak; dil düzeltmesi onlarla birlikte bir sonraki iOS sürümünde (ör. 1.0.2) gidecek. O sürüm hazırlanırken kullanıcıya hatırlat; yüklemeden sonra mağaza sayfasında dilin “Türkçe” göründüğünü kontrol et.
 
 ## Önceki durum (3 Ara 2026, öğleden sonra)
 
