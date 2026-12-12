@@ -21,7 +21,8 @@ Yeni bilgisayarda: `git checkout cursor/ev-alim-hesaplayici` → Cursor’a
 
 - Hesap ekranında reklam artık ev fiyatı girilmeden de gösteriliyor (`calculator_screen.dart`, `hasValidInput` şartı kaldırıldı).
 - **Mac:** `git pull` → `flutter pub get` → Xcode Archive → Organizer’da **1.0.1 (4)** → Upload. App Store Connect’te **+ Sürüm: 1.0.1** aç, build 4’ü seç, “Bu sürümdeki yenilikler”: “Hata düzeltmeleri ve iyileştirmeler.” → İncelemeye gönder. Sürüm numarasını değiştirme.
-- **Android:** Play üretim onayı gelince 1.0.1 (4) AAB’si yüklenecek (Windows’ta derlenir).
+- **Android:** Play üretim erişimi **onaylandı (12 Ara)**. AAB 1.0.1 (4) Windows’ta imzalandı (upload SHA-1 `3D:14:DB:C9:…`): `C:\Users\RAGNAR\Downloads\cebindeneve-1.0.1-4.aab` ve `C:\Users\RAGNAR\cebindeneve-keys\cebindeneve-1.0.1-4.aab`. Üretim → Yeni sürüm oluştur ile yüklenecek. Yayından sonra AdMob → Android uygulaması → Mağaza ekle.
+- **AdMob kimlik doğrulama tamam (12 Ara).** Sırada minimum kazanç, sonra banka bilgileri.
 - **Mac (11 Ara 15:04):** 1.0.1 (4) arşivlendi ve yüklendi (Uploaded with warnings; uyarılar her zamanki SDK/dSYM). App Store Connect’te 1.0.1 sürümü açıldı; build seçimi ve incelemeye gönderme kullanıcıda.
 
 ### HATIRLAT: App Store’da dil “İngilizce” görünüyor
