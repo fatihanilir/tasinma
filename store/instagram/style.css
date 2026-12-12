@@ -1,0 +1,31 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1350px; overflow: hidden; }
+body {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: #F8F3EA;
+  background: linear-gradient(160deg, #1C3D32 0%, #2A5748 60%, #3A6A58 100%);
+  position: relative;
+}
+body.square { height: 1080px; }
+html.square { height: 1080px; }
+.serif { font-family: Georgia, "Times New Roman", serif; }
+.glow {
+  position: absolute; border-radius: 50%;
+  background: radial-gradient(circle, rgba(201,164,106,.22), rgba(201,164,106,0) 70%);
+}
+.brand {
+  position: absolute; left: 72px; top: 64px;
+  display: flex; align-items: center; gap: 18px;
+  font-family: Georgia, serif; font-size: 40px;
+}
+.brand img { width: 76px; height: 76px; border-radius: 18px; }
+.footer {
+  position: absolute; left: 72px; right: 72px; bottom: 64px;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 30px; color: rgba(248,243,234,.85);
+}
+.pill {
+  background: #C9A46A; color: #1A241F; font-weight: 700;
+  padding: 18px 34px; border-radius: 999px; font-size: 30px;
+}
+.gold { color: #C9A46A; }

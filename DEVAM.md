@@ -6,7 +6,17 @@ Yeni bilgisayarda: `git checkout cursor/ev-alim-hesaplayici` → Cursor’a
 
 **Şifre / anahtar dosyası yok.** İmza anahtarı GitHub’da değildir.
 
-## Son durum (11 Ara 2026)
+## Son durum (12 Ara 2026)
+
+- **Play üretimi:** Erişim onaylandı. **1.0.1 (4)** üretimde incelemeye gönderildi (12 Ara ~14:05). Ülke: yalnızca Türkiye. Kapalı testteki **Sürümü yükselt** düğmesine basılmadı. Onay genelde birkaç saat–3 gün. Yönetilen yayınlama açıksa onaydan sonra bir kez **Yayınla** gerekir. Yayından sonra AdMob → Android uygulaması → **Mağaza ekle**.
+- **AAB:** `C:\Users\RAGNAR\Downloads\cebindeneve-1.0.1-4.aab` ve `C:\Users\RAGNAR\cebindeneve-keys\cebindeneve-1.0.1-4.aab`. Upload SHA-1 `3D:14:DB:C9:…`.
+- **iOS:** App Store’da 1.0 (3) yayında. 1.0.1 (4) Mac’ten yüklendi; incelemeye gönderilip gönderilmediği bu notta doğrulanmadı. Mağaza dili hâlâ İngilizce görünebilir; `tr` düzeltmesi repoda, bir sonraki iOS sürümünde gider.
+- **Firebase:** Proje `cebinden-eve` **Blaze** (ödeme hesabı “Firebase Payment”, para birimi TRY). 90 günlük deneme, 300 $ kredi. Aylık sabit ücret yok; ücretsiz kotalar duruyor, aşan kısım kullanıma göre. Proje bütçe uyarısı **100 TL** (e-posta, harcamayı kesmez). Kod değişikliği yok. 90. günden önce tam hesaba geç; geçilmezse proje ücretsiz plana döner.
+- **AdMob:** Kimlik doğrulama tamam (12 Ara). Sıradaki adım minimum kazanç, sonra IBAN. iOS “Hazır”; reklam isteği gidiyor, Google `Ad failed to load : 3` (henüz doldurma yok).
+- **Tasarım:** Kullanıcı Visual Studio / Claude ile tasarıma geçecek. Instagram görselleri `store/instagram/` (profile, post-1, post-2, post-3). Kökteki `.phone-play.png` ve `.phone-screen.png` repoya konmadı.
+- **Vergi:** 20/B dilekçesi Başakşehir VD’de (11 Ara). Belge gelince banka hesabı, sonra Banka Bilgileri Bildirim Dilekçesi. 4-A’lı; e-Devlet SGK dökümünde 4-B borcu varsa düzelttir.
+
+## Önceki durum (11 Ara 2026)
 
 - **App Store’da yayında (10 Ara):** https://apps.apple.com/tr/app/cebinden-eve/id6839087075 — sürüm 1.0 (build 1.0.0 (3)), 174 ülke, ücretsiz. ATT ile onaylandı.
 - **Play:** 12 testçi / 14 gün şartı tamam. **Üretime başvur** formu dolduruldu (Türkçe; testçi Fiverr, “Zor”, ilk yıl 0–10 bin). Google onayı bekleniyor. Onaydan sonra üretime 1.0.0 (3) sürümü konacak; herkese açık Play sayfası ancak o zaman açılır.
@@ -280,7 +290,7 @@ Kaynak `firebase_app_check`; mobilde etkinleştirilmiyor. Ret değil, testi durd
   rastgele 40–60 sn. gstatic / storage.googleapis.com aynı ağda hep <1 sn.
   Çözüm seçeneği: `main.dart.js`’i Cloud Storage’dan sunmak (Blaze gerekir) ya da
   deferred import ile bölmek. Kullanıcı şimdilik bırakmayı seçti.
-- Ev fiyatı girilmeden mobil reklam slotu gösterilmiyor (boş ekranda reklam yok).
+- Hesap ekranında reklam, ev fiyatı boşken de istenir (1.0.1). Google reklam vermezse alan boş kalır.
 - Sticky banner ile Kaydet butonu arasında boşluk (kazara tıklama politikası).
 - Trafik / reklam linkleri: ana sayfa veya rehber; UTM önerilir.
 
@@ -291,4 +301,4 @@ Kaynak `firebase_app_check`; mobilde etkinleştirilmiyor. Ret değil, testi durd
 
 ---
 
-*Son güncelleme: 2026-12-11 — iOS App Store’da yayında. Play üretim başvurusu bekliyor. AdMob ödeme/vergi tamam, GDPR mesajı yayında; IBAN ve Android bağlantısı bekliyor.*
+*Son güncelleme: 2026-12-12 — Play 1.0.1 (4) üretimde incelemede. Firebase Blaze. AdMob kimlik doğrulandı; IBAN kazanç eşiğinden sonra.*
